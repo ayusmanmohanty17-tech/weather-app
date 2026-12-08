@@ -1,0 +1,148 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.weather-card{
+    width:380px;
+    background:#ffffff;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.weather-card h1{
+    color:#333;
+    margin-bottom:20px;
+}
+
+.search-box{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.search-box input{
+    width:70%;
+    padding:12px;
+    border:2px solid #0072ff;
+    border-radius:8px;
+    outline:none;
+    font-size:16px;
+}
+
+.search-box button{
+    width:25%;
+    border:none;
+    background:#0072ff;
+    color:#fff;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    background:#0058c9;
+}
+
+#icon{
+    width:100px;
+    margin:15px 0;
+}
+
+#cityName{
+    color:#222;
+    margin-bottom:10px;
+}
+
+#temp{
+    font-size:48px;
+    color:#0072ff;
+    margin-bottom:10px;
+}
+
+#description{
+    font-size:18px;
+    color:#666;
+    margin-bottom:20px;
+    text-transform:capitalize;
+}
+
+.details{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+}
+
+.detail{
+    width:45%;
+    background:#f2f2f2;
+    border-radius:10px;
+    padding:15px;
+}
+
+.detail h3{
+    color:#333;
+    margin-bottom:8px;
+}
+
+.detail p{
+    color:#0072ff;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* Responsive */
+
+@media(max-width:480px){
+
+.weather-card{
+    width:90%;
+    padding:20px;
+}
+
+.search-box{
+    flex-direction:column;
+}
+
+.search-box input{
+    width:100%;
+    margin-bottom:10px;
+}
+
+.search-box button{
+    width:100%;
+}
+
+.details{
+    flex-direction:column;
+}
+
+.detail{
+    width:100%;
+    margin-bottom:10px;
+}
+
+}
