@@ -1,37 +1,81 @@
-const apiKey = "b96c8f9932e4cc9e4960b3391af5f1e8";
+const searchForm = document.getElementById("searchForm");
+const cityInput = document.getElementById("city");
+const searchBtn = document.getElementById("searchBtn");
+const errorEl = document.getElementById("errorMessage");
+const iconEl = document.getElementById("icon");
+const cityNameEl = document.getElementById("cityName");
+const tempEl = document.getElementById("temp");
+const descriptionEl = document.getElementById("description");
+const humidityEl = document.getElementById("humidity");
+const windEl = document.getElementById("wind");
 
-async function getWeather() {
-    const city = document.getElementById("city").value;
+function showError(message) {
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+}
 
-    if (city === "") {
-        alert("Please enter a city name!");
+function clearError() {
+    errorEl.textContent = "";
+    errorEl.hidden = true;
+}
+
+function setLoading(isLoading) {
+    searchBtn.disabled = isLoading;
+    searchBtn.textContent = isLoading ? "..." : "Search";
+}
+
+async function getWeather(event) {
+    if (event) {
+        event.preventDefault();
+    }
+
+    const city = cityInput.value.trim();
+
+    if (!city) {
+        showError("Please enter a city name!");
+        cityInput.focus();
         return;
     }
 
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+    clearError();
+    setLoading(true);
 
     try {
-        const response = await fetch(url);
+        const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
         const data = await response.json();
 
-        if (data.cod != 200) {
-            alert(data.message);
-            console.log(data);
+        if (!response.ok) {
+            showError(data.error || "Unable to fetch weather data.");
             return;
         }
 
-        document.getElementById("cityName").innerHTML = data.name;
-        document.getElementById("temp").innerHTML = Math.round(data.main.temp) + "°C";
-        document.getElementById("description").innerHTML = data.weather[0].description;
-        document.getElementById("humidity").innerHTML = data.main.humidity + "%";
-        document.getElementById("wind").innerHTML = data.wind.speed + " km/h";
+        const weather = data.weather?.[0];
+        // OpenWeatherMap units=metric returns wind.speed in m/s; convert to km/h.
+        const windKmh = Math.round((data.wind?.speed ?? 0) * 3.6);
 
-        const icon = data.weather[0].icon;
-        document.getElementById("icon").src =
-            `https://openweathermap.org/img/wn/${icon}@2x.png`;
+        cityNameEl.textContent = data.name;
+        tempEl.textContent = `${Math.round(data.main.temp)}°C`;
+        descriptionEl.textContent = weather?.description ?? "";
+        humidityEl.textContent = `${data.main.humidity}%`;
+        windEl.textContent = `${windKmh} km/h`;
 
+        if (weather?.icon) {
+            iconEl.src = `https://openweathermap.org/img/wn/${weather.icon}@2x.png`;
+            iconEl.alt = weather.description || "Weather Icon";
+            iconEl.hidden = false;
+        } else {
+            iconEl.hidden = true;
+            iconEl.removeAttribute("src");
+        }
     } catch (error) {
-        alert("Something went wrong!");
-        console.log(error);
+        showError("Something went wrong. Please try again.");
+        console.error(error);
+    } finally {
+        setLoading(false);
     }
 }
+
+searchForm.addEventListener("submit", getWeather);
+
+
+searchForm.addEventListener("submit", getWeather);

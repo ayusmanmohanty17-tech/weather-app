@@ -8,6 +8,10 @@
     font-family:'Poppins',sans-serif;
 }
 
+[hidden]{
+    display:none !important;
+}
+
 body{
     display:flex;
     justify-content:center;
@@ -54,6 +58,7 @@ body{
 
 .search-box button{
     width:25%;
+    padding:12px 8px;
     border:none;
     background:#0072ff;
     color:#fff;
@@ -63,8 +68,22 @@ body{
     transition:0.3s;
 }
 
-.search-box button:hover{
+.search-box button:hover:not(:disabled){
     background:#0058c9;
+}
+
+.search-box button:disabled{
+    opacity:0.7;
+    cursor:not-allowed;
+}
+
+.error-message{
+    color:#c62828;
+    background:#ffebee;
+    border-radius:8px;
+    padding:10px 12px;
+    margin-bottom:15px;
+    font-size:14px;
 }
 
 #icon{
@@ -79,6 +98,7 @@ body{
 
 #temp{
     font-size:48px;
+    font-weight:700;
     color:#0072ff;
     margin-bottom:10px;
 }
